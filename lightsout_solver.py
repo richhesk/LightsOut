@@ -4,6 +4,14 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
+# Enable debug logging for HTTP requests
+import logging
+logging.basicConfig(level=logging.INFO)
+logging.getLogger("urllib3").setLevel(logging.DEBUG)
+logging.getLogger("requests.packages.urllib3").setLevel(logging.DEBUG)
+logging.getLogger("requests").setLevel(logging.DEBUG)
+logging.debug("HTTP debug logging enabled.")
+
 API_BASE = "https://planetrandall.com/lightsout"
 
 # --- API Client ---
